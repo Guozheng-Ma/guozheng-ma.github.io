@@ -4,7 +4,7 @@
 
 - 本次提交包含方向标题／副标题修正及对应维护记录，继续使用既有 GitHub Pages 仓库与工作流。
 - 内容入口保持 `/notes/online-learning-from-experience/`，无需重定向；首页、Blog、方向详情与分享元数据读取同一 MDX 内容源。
-- YAML、MDX 与修改范围检查已通过；本机构建因 Node／Rollup 原生模块签名兼容问题未完成，完整构建需以 GitHub Actions 结果确认。
+- YAML、MDX 与修改范围检查已通过；虽然本机 Node／Rollup 存在签名兼容问题，GitHub Actions 的完整构建与发布已成功，线上首页及详情页也已复核。发布提交为 `2cc3423`，部署记录：https://github.com/Guozheng-Ma/guozheng-ma.github.io/actions/runs/46259234758 。
 
 ## 2026-11-25 · 范围纠正：恢复首页等页面
 
