@@ -1,5 +1,10 @@
 # Guozheng Ma · Personal research journal
 
+## 2026-11-29 · Deep Reinforcement Learning
+
+- 用户确认将原 Online Learning from Experience 方向标题改为 **Deep Reinforcement Learning**，副标题为 **How agents learn from experience, and how to make that learning scale.**
+- 通过原 MDX 的 `title` 与 `tldr` 统一首页、Blog 方向入口、详情页及分享元数据；保留 `/notes/online-learning-from-experience/`、正文、日期、配图、顺序与交互。
+
 ## 2026-11-25 · Scope correction: Blog only
 
 - 用户明确纠正：借鉴仅限 Blog 的阅读形式，首页及其他页面恢复原结构；颜色与字体方案可独立保留。本条覆盖上一次整站改版说明，历史条目不代表继续扩大范围的授权。

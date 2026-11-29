@@ -1,5 +1,12 @@
 # 改版交付记录
 
+## 2026-11-29 · Deep Reinforcement Learning
+
+- 标题由 **Online Learning from Experience** 改为 **Deep Reinforcement Learning**；副标题改为 **How agents learn from experience, and how to make that learning scale.**
+- 修改唯一内容源 `src/content/notes/online-learning-from-experience.mdx` 的两个字段，首页桌面／手机、Blog 方向入口、详情标题与摘要及分享元数据自动同步。原 URL、正文、日期、插画、顺序和交互保留。
+- 已核对变更严格限定为两个字段，YAML 元数据解析、MDX 正文编译、各页面共享标题数据与 Git 空白检查通过。
+- 本机完整构建受 Node 与 Rollup 原生模块的 macOS 签名兼容问题阻断；本轮未完成浏览器显示验证，不将既往构建或截图记录当作本次结果。
+
 ## 2026-11-25 · 恢复原站架构，借鉴仅限 Blog
 
 - 上轮将 Blog 参考扩大到整站，超出了用户实际想调整的范围。本轮依据用户纠正恢复原主页及其他页面结构。

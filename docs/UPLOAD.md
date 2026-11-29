@@ -1,5 +1,11 @@
 # 上传个人研究杂志新版
 
+## 2026-11-29 · Deep Reinforcement Learning
+
+- 本次提交包含方向标题／副标题修正及对应维护记录，继续使用既有 GitHub Pages 仓库与工作流。
+- 内容入口保持 `/notes/online-learning-from-experience/`，无需重定向；首页、Blog、方向详情与分享元数据读取同一 MDX 内容源。
+- YAML、MDX 与修改范围检查已通过；本机构建因 Node／Rollup 原生模块签名兼容问题未完成，完整构建需以 GitHub Actions 结果确认。
+
 ## 2026-11-25 · 范围纠正：恢复首页等页面
 
 - 本轮恢复原主页、Publications、About 与导航结构；Blog 的阅读形式独立保留。配色与字体方案继续采用，不能再据此修改整站布局。
