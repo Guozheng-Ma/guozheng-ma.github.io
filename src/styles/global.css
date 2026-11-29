@@ -134,7 +134,7 @@ button { font: inherit; cursor: pointer; }
 .quiet-link:focus-visible { outline-offset: 3px; }
 .continuation-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 0; color: var(--color-text-primary); font: 500 17px/1.5 var(--font-sans); text-decoration: none; }
 .continuation-link:hover { text-decoration: none; }
-.continuation-link:hover > span, .continuation-link:focus-visible > span { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.continuation-link:is(:hover, :focus-visible, :active) > span { text-decoration: none; }
 .continuation-arrow { flex: 0 0 16px; width: 16px; height: 16px; }
 @media (min-width: 961px) {
   .hero { grid-template-columns: minmax(0, 740px) minmax(292px, 1fr); column-gap: 0; }
@@ -184,6 +184,14 @@ button { font: inherit; cursor: pointer; }
 .publication-summary { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--color-text-secondary); }
 .publication-links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 17px; font-weight: 500; margin-top: 12px; }
 .publication-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding-block: 5px; }
+.publication-copy :is(h2,h3) > a { display: block; }
+.continuation-link, .publication-copy :is(h2,h3) > a, .publication-links a { border-radius: 6px; transition: background-color 140ms ease, box-shadow 140ms ease; }
+.publication-copy :is(h2,h3) > a:is(:hover, :focus-visible, :active), .publication-links a:is(:hover, :focus-visible, :active) { text-decoration: none; }
+.continuation-link:focus-visible, .publication-copy :is(h2,h3) > a:focus-visible, .publication-links a:focus-visible { background: color-mix(in srgb, var(--color-brand) 4%, transparent); outline: 2px solid var(--color-brand); outline-offset: 4px; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .continuation-link:hover, .publication-copy :is(h2,h3) > a:hover, .publication-links a:hover { background: color-mix(in srgb, var(--color-brand) 4%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 16%, transparent); text-decoration: none; }
+}
+.continuation-link:active, .publication-copy :is(h2,h3) > a:active, .publication-links a:active { background: color-mix(in srgb, var(--color-brand) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 28%, transparent); text-decoration: none; }
 .publication-resource-icon { flex: 0 0 18px; }
 .publications-page .publications-list { margin-bottom: 48px; }
 

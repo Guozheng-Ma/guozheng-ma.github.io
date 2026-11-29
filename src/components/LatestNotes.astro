@@ -95,9 +95,17 @@ const firstNote = notes[0];
     font: 400 16px / 1.6 var(--font-sans);
     color: var(--color-text-secondary);
   }
-  .notes-static-entry:hover, .notes-choice:hover { text-decoration: none; }
-  .notes-static-entry:is(:hover, :focus-visible) h3,
-  .notes-choice:is(:hover, :focus-visible) .notes-choice-title { text-decoration: underline; text-underline-offset: 4px; }
+  .notes-static-entry, .notes-choice, .notes-preview {
+    cursor: pointer;
+    transition: background-color 140ms ease, box-shadow 140ms ease;
+  }
+  .notes-static-entry:is(:hover, :focus-visible, :active),
+  .notes-choice:is(:hover, :focus-visible, :active),
+  .notes-preview:is(:hover, :focus-visible, :active) { text-decoration: none; }
+  .notes-static-entry:focus-visible, .notes-choice:focus-visible, .notes-preview:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
   .notes-feature-view {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -130,8 +138,29 @@ const firstNote = notes[0];
     color: var(--color-text-primary);
     text-align: left;
   }
-  .notes-choice:hover { background: var(--notes-hover); }
   .notes-choice[data-preview-active="true"] { background: var(--notes-selected); }
+  .notes-preview::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: box-shadow 140ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .notes-static-entry:hover { background: var(--notes-hover); }
+    .notes-choice:hover { background: color-mix(in srgb, var(--color-brand) 4%, var(--notes-selected)); }
+    .notes-static-entry:hover, .notes-choice:hover {
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 18%, transparent);
+    }
+    .notes-preview:hover::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 35%, transparent); }
+  }
+  .notes-static-entry:active, .notes-choice:active {
+    background: color-mix(in srgb, var(--color-brand) 9%, var(--notes-panel));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 28%, transparent);
+  }
+  .notes-preview:active::after { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-brand) 50%, transparent); }
   .notes-choice-title { font-size: clamp(20px, 5cqi, 22px); }
   .notes-choice-title, .notes-choice-summary { display: block; }
   .notes-choice:focus-visible { outline-offset: 3px; }
@@ -146,7 +175,7 @@ const firstNote = notes[0];
     .notes-static-copy p { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .notes-preview-layer { transition: none; }
+    .notes-static-entry, .notes-choice, .notes-preview, .notes-preview::after, .notes-preview-layer { transition: none; }
   }
 </style>
 

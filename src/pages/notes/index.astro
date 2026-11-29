@@ -56,8 +56,14 @@ const dateLabel = (date: Date) => date.toLocaleDateString('en-US', {
   .blog-index .blog-essays { border-top: 1px solid var(--color-border-tertiary); }
   .blog-index .blog-entry { border-bottom: 1px solid var(--color-border-tertiary); }
   .blog-index .blog-entry-link { display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 3rem; align-items: center; padding: 2.4rem 0; color: inherit; text-decoration: none; user-select: text; }
-  .blog-index .blog-entry-link:is(:hover, :focus-visible) .blog-entry-title { color: var(--color-brand); text-decoration: underline; text-underline-offset: .2em; }
-  .blog-index .blog-entry-link:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 5px; }
+  .blog-index :is(.blog-entry-link, .blog-directions-heading > a, .blog-directions li a) { border-radius: 10px; text-decoration: none; transition: background-color 140ms ease, box-shadow 140ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .blog-index :is(.blog-entry-link, .blog-directions-heading > a, .blog-directions li a):hover { background-color: color-mix(in srgb, var(--color-brand) 4%, var(--color-bg-primary)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 16%, transparent); }
+    .blog-index .blog-entry-link:hover .blog-entry-title { color: var(--color-brand); }
+  }
+  .blog-index :is(.blog-entry-link, .blog-directions-heading > a, .blog-directions li a):focus-visible { background-color: color-mix(in srgb, var(--color-brand) 4%, var(--color-bg-primary)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 16%, transparent); outline: 2px solid var(--color-brand); outline-offset: 5px; }
+  .blog-index .blog-entry-link:focus-visible .blog-entry-title { color: var(--color-brand); }
+  .blog-index :is(.blog-entry-link, .blog-directions-heading > a, .blog-directions li a):active { background-color: color-mix(in srgb, var(--color-brand) 9%, var(--color-bg-primary)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 28%, transparent); }
   .blog-index .blog-entry-copy { min-width: 0; }
   .blog-index .blog-entry-date { margin-bottom: .55rem; color: var(--color-text-secondary); font: 400 .875rem/1.6 var(--font-sans); }
   .blog-index .blog-entry h2 { margin: 0; font: 700 1.5rem/1.3 var(--font-sans); letter-spacing: -.025em; text-wrap: pretty; }

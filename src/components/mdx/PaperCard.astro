@@ -13,10 +13,15 @@ const d = pub.data;
   <p class="paper-reference-summary">{d.tldr}</p>
 </a>
 <style>
-  .paper-reference { display: block; padding-block: 1.25rem; border-block: 1px solid var(--color-border-tertiary); user-select: text; }
+  .paper-reference { display: block; padding-block: 1.25rem; border-block: 1px solid var(--color-border-tertiary); border-radius: 10px; user-select: text; transition: background-color 140ms ease, box-shadow 140ms ease; }
   :global(.journal-article .journal-prose) a.paper-reference { color: inherit; text-decoration: none; }
-  .paper-reference:is(:hover, :focus-visible) .paper-reference-title { color: var(--color-brand); text-decoration: underline; text-underline-offset: .2em; }
-  .paper-reference:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 5px; }
+  @media (hover: hover) and (pointer: fine) {
+    .paper-reference:hover { background-color: color-mix(in srgb, var(--color-brand) 4%, var(--color-bg-primary)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 16%, transparent); }
+    .paper-reference:hover .paper-reference-title { color: var(--color-brand); }
+  }
+  .paper-reference:focus-visible { background-color: color-mix(in srgb, var(--color-brand) 4%, var(--color-bg-primary)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 16%, transparent); outline: 2px solid var(--color-brand); outline-offset: 5px; }
+  .paper-reference:focus-visible .paper-reference-title { color: var(--color-brand); }
+  .paper-reference:active { background-color: color-mix(in srgb, var(--color-brand) 9%, var(--color-bg-primary)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 28%, transparent); }
   .paper-reference-meta { font: 500 .875rem/1.5 var(--font-sans); color: var(--color-text-secondary); margin: 0 0 .5rem; }
   .paper-reference-title { font: 600 1.125rem/1.4 var(--font-sans); color: var(--color-text-primary); }
   .paper-reference-summary { margin-top: .65rem; color: var(--color-text-secondary); font: 400 1rem/1.6 var(--font-serif); }

@@ -24,9 +24,14 @@
 .ring-type { color: var(--color-text-secondary); font-weight: 500; }
 .ring-honor { padding: 2px 7px; border-radius: 5px; color: var(--color-amber-800); background: color-mix(in srgb, var(--color-amber-200) 55%, var(--color-bg-primary)); font-weight: 600; }
 .ring-paper-title { font: 400 22px/1.3 var(--font-serif); letter-spacing: -.02em; text-wrap: pretty; }
-.ring-paper-title a { display: block; border-radius: 3px; cursor: pointer; }
-.ring-paper-title a:hover, .ring-paper-title a:focus-visible { text-decoration: underline; text-decoration-color: var(--paper-accent); text-underline-offset: .18em; }
-.ring-paper-title a:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 4px; }
+.ring-paper-title a { display: block; cursor: pointer; }
+.ring-paper-title a, .ring-paper-links a { border-radius: 6px; transition: background-color 140ms ease, box-shadow 140ms ease; }
+.ring-paper-title a:is(:hover, :focus-visible, :active), .ring-paper-links a:is(:hover, :focus-visible, :active) { text-decoration: none; }
+.ring-paper-title a:focus-visible, .ring-paper-links a:focus-visible { background: color-mix(in srgb, var(--paper-accent) 4%, transparent); outline: 2px solid var(--color-brand); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .ring-paper-title a:hover, .ring-paper-links a:hover { background: color-mix(in srgb, var(--paper-accent) 4%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper-accent) 16%, transparent); }
+}
+.ring-paper-title a:active, .ring-paper-links a:active { background: color-mix(in srgb, var(--paper-accent) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper-accent) 28%, transparent); }
 .ring-authors-block { min-height: 0; flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .ring-paper-authors, .ring-team { color: var(--color-text-secondary); font-size: 15px; line-height: 1.5; }
 .ring-team { margin-bottom: 5px; color: var(--color-text-primary); }
