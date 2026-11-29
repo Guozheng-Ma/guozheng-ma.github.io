@@ -24,7 +24,9 @@
 .ring-type { color: var(--color-text-secondary); font-weight: 500; }
 .ring-honor { padding: 2px 7px; border-radius: 5px; color: var(--color-amber-800); background: color-mix(in srgb, var(--color-amber-200) 55%, var(--color-bg-primary)); font-weight: 600; }
 .ring-paper-title { font: 400 22px/1.3 var(--font-serif); letter-spacing: -.02em; text-wrap: pretty; }
-.ring-paper-title a:hover { text-decoration-color: var(--paper-accent); }
+.ring-paper-title a { display: block; border-radius: 3px; cursor: pointer; }
+.ring-paper-title a:hover, .ring-paper-title a:focus-visible { text-decoration: underline; text-decoration-color: var(--paper-accent); text-underline-offset: .18em; }
+.ring-paper-title a:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 4px; }
 .ring-authors-block { min-height: 0; flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .ring-paper-authors, .ring-team { color: var(--color-text-secondary); font-size: 15px; line-height: 1.5; }
 .ring-team { margin-bottom: 5px; color: var(--color-text-primary); }
@@ -53,6 +55,8 @@
 .is-ring .research-ring-card.is-active .ring-card-content { border-left-color: var(--paper-accent); box-shadow: 0 16px 32px -16px rgb(0 0 0 / .22), 0 3px 10px rgb(0 0 0 / .035); }
 .is-ring .ring-authors-block { max-height: 122px; }
 .is-ring .ring-card-body { max-height: 150px; }
+.is-ring .ring-authors-block, .is-ring .ring-card-body p { user-select: text; cursor: text; }
+.is-ring .ring-paper-title a, .is-ring .ring-paper-links a { user-select: text; cursor: pointer; }
 .is-ring .ring-navigation { display: flex; }
 .is-ring .research-ring-stage::before, .is-ring .research-ring-stage::after { content: ''; position: absolute; z-index: 3; inset-block: 0; width: 95px; pointer-events: none; }
 .is-ring .research-ring-stage::before { left: 0; background: linear-gradient(to right, var(--color-bg-tertiary), transparent); }

@@ -14,6 +14,10 @@ export function initPublicationRings() {
     initializedRings.add(root);
 
     const contents = cards.map((card) => card.querySelector<HTMLElement>('.ring-card-content'));
+    const cardControls = cards.map((card) => Array.from(card.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex]')));
+    const originalTabIndexes = new Map(cardControls.flat().map((control) => [control, control.getAttribute('tabindex')]));
+    const independentControl = 'a, button, input, textarea, select, summary, [aria-disabled="true"]';
+    const selectableText = '.ring-authors-block, .ring-card-body p';
     const previous = root.querySelector<HTMLButtonElement>('[data-ring-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-ring-next]');
     const random = root.querySelector<HTMLButtonElement>('[data-ring-random]');
@@ -54,21 +58,31 @@ export function initPublicationRings() {
 
     function render() {
       const active = closestIndex();
-      // Move focus before making its previous card inert.
+      // Keyboard browsing returns to the stage when its current paper moves away.
+      // Merely focusing a side-card link must not move that link before its click.
       const focusedCard = document.activeElement?.closest('[data-ring-card]');
-      if (focusedCard && focusedCard !== cards[active]) stage!.focus({ preventScroll: true });
+      if (active !== current && focusedCard === cards[current]) stage!.focus({ preventScroll: true });
       cards.forEach((card, index) => {
         // Recycle cards at the invisible rear of the virtual ring.
         const angle = signedAngle(index * step + rotation, span);
         const distance = Math.abs(angle);
         const opacity = distance <= 40 ? 1 : Math.max(0, (88 - distance) / 48);
         const isActive = index === active;
+        const isVisible = opacity >= 0.04;
+        if (!isVisible && card.contains(document.activeElement)) stage!.focus({ preventScroll: true });
         card.style.setProperty('--card-angle', `${angle}deg`);
         card.style.opacity = String(opacity);
-        card.style.pointerEvents = opacity < 0.04 ? 'none' : '';
+        card.style.pointerEvents = isVisible ? '' : 'none';
         card.classList.toggle('is-active', isActive);
-        card.setAttribute('aria-hidden', String(!isActive));
-        if (contents[index]) contents[index]!.inert = !isActive;
+        card.setAttribute('aria-hidden', String(!isVisible));
+        if (contents[index]) contents[index]!.inert = !isVisible;
+        // Side links work with pointers and assistive technology, while Tab follows
+        // only the central paper. Arrow controls reveal the remaining papers.
+        cardControls[index].forEach((control) => {
+          const original = originalTabIndexes.get(control);
+          if (isActive && original === null) control.removeAttribute('tabindex');
+          else control.setAttribute('tabindex', isActive ? original ?? '-1' : '-1');
+        });
       });
       current = active;
       root.dataset.activeIndex = String(current);
@@ -165,6 +179,11 @@ export function initPublicationRings() {
           card.classList.remove('is-active');
           card.removeAttribute('aria-hidden');
           if (contents[index]) contents[index]!.inert = false;
+          cardControls[index].forEach((control) => {
+            const original = originalTabIndexes.get(control);
+            if (original === null) control.removeAttribute('tabindex');
+            else control.setAttribute('tabindex', original ?? '-1');
+          });
         });
         if (counter) counter.textContent = `${count} papers`;
       }
@@ -174,12 +193,15 @@ export function initPublicationRings() {
     stage.addEventListener('pointerdown', (event) => {
       if (!ringMode || !event.isPrimary || event.button !== 0) return;
       const target = event.target instanceof Element ? event.target : null;
-      // Buttons and resource links retain their native click behavior.
-      if (target?.closest('button, a, input, textarea, select, summary')) return;
+      // A new press is intentional, even immediately after a completed drag.
+      suppressClickUntil = 0;
       cancelFrame();
       cancelWheel();
       requested = closestIndex();
-      suppressClickUntil = 0;
+      // Freeze any ongoing motion before native focus/click, without recentering.
+      // Keep native links and desktop text selection; touch can swipe over text.
+      if (target?.closest(independentControl)
+        || (event.pointerType !== 'touch' && target?.closest(selectableText))) return;
       pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, rotation, engaged: false };
     }, { signal });
 
@@ -222,13 +244,15 @@ export function initPublicationRings() {
 
     stage.addEventListener('click', (event) => {
       if (!ringMode) return;
-      if (performance.now() < suppressClickUntil) {
+      if (event.detail > 0 && performance.now() < suppressClickUntil) {
         suppressClickUntil = 0;
         event.preventDefault();
         event.stopPropagation();
         return;
       }
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-ring-card]') : null;
+      const clicked = event.target instanceof Element ? event.target : null;
+      if (clicked?.closest(`${independentControl}, ${selectableText}`) || window.getSelection()?.toString()) return;
+      const target = clicked?.closest<HTMLElement>('[data-ring-card]');
       if (!target) return;
       const index = cards.indexOf(target);
       if (index !== -1 && index !== current) {

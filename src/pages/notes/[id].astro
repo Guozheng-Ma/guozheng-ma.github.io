@@ -77,9 +77,11 @@ const isDirection = note.data.tags.includes('research-direction');
       {relatedPub && (
         <section class="journal-paper" aria-labelledby="related-paper-title">
           <h2 id="related-paper-title">Related paper</h2>
-          <p class="journal-paper-meta">{relatedPub.data.venue} · {relatedPub.data.year}</p>
-          <a href={`/publications/${relatedPub.id}/`} class="journal-paper-title">{relatedPub.data.title}</a>
-          <p class="journal-paper-summary">{relatedPub.data.tldr}</p>
+          <a href={`/publications/${relatedPub.id}/`} class="journal-paper-link" aria-labelledby="related-paper-name" draggable="false">
+            <p class="journal-paper-meta">{relatedPub.data.venue} · {relatedPub.data.year}</p>
+            <span class="journal-paper-title" id="related-paper-name">{relatedPub.data.title}</span>
+            <p class="journal-paper-summary">{relatedPub.data.tldr}</p>
+          </a>
         </section>
       )}
       {moreNotes.length > 0 && (

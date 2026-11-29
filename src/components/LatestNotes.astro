@@ -20,7 +20,7 @@ const firstNote = notes[0];
 
   <div class="notes-static" data-notes-static>
     {notes.map((note, index) => <article>
-      <a class="notes-static-entry" href={`/notes/${note.id}/`} aria-labelledby={`note-static-title-${index}`} data-note-static-link>
+      <a class="notes-static-entry" href={`/notes/${note.id}/`} aria-labelledby={`note-static-title-${index}`} draggable="false" data-note-static-link>
         <div class="notes-static-art" aria-hidden="true"><CoverArt color={note.data.cover.color} art={note.data.cover.art} /></div>
         <div class="notes-static-copy">
           <h3 id={`note-static-title-${index}`}>{note.data.title}</h3>
@@ -31,27 +31,27 @@ const firstNote = notes[0];
   </div>
 
   <div class="notes-feature-view" data-notes-interactive hidden>
-    <div class="notes-preview" id="notes-preview">
+    <a class="notes-preview" id="notes-preview" href={`/notes/${firstNote.id}/`} aria-label={`Explore this direction: ${firstNote.data.title}`} data-note-preview>
       {notes.map((note, index) => <div class:list={['notes-preview-layer', { 'is-selected': index === 0 }]} data-note-layer aria-hidden={index === 0 ? 'false' : 'true'}>
         <CoverArt color={note.data.cover.color} art={note.data.cover.art} />
       </div>)}
-    </div>
+    </a>
     <div class="notes-feature-copy">
-      <div class="notes-choices" role="group" aria-label="Choose a research direction to preview">
-        {notes.map((note, index) => <button
-          type="button"
+      <div class="notes-choices" role="group" aria-label="Research directions">
+        {notes.map((note, index) => <a
+          href={`/notes/${note.id}/`}
+          draggable="false"
           class="notes-choice"
-          aria-pressed={index === 0 ? 'true' : 'false'}
+          data-preview-active={index === 0 ? 'true' : 'false'}
           aria-controls="notes-preview"
           aria-labelledby={`note-choice-title-${index}`}
           aria-describedby={`note-choice-summary-${index}`}
           data-note-choice
           data-note-title={note.data.title}
-          data-note-href={`/notes/${note.id}/`}
         >
           <span class="notes-choice-title" id={`note-choice-title-${index}`}>{note.data.title}</span>
           <span class="notes-choice-summary" id={`note-choice-summary-${index}`}>{note.data.tldr}</span>
-        </button>)}
+        </a>)}
       </div>
       <a class="notes-read-link continuation-link" href={`/notes/${firstNote.id}/`} aria-label={`Explore this direction: ${firstNote.data.title}`} data-note-read>
         <span>Explore this direction</span><ContinuationArrow />
@@ -95,7 +95,9 @@ const firstNote = notes[0];
     font: 400 16px / 1.6 var(--font-sans);
     color: var(--color-text-secondary);
   }
-  .notes-static-entry:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .notes-static-entry:hover, .notes-choice:hover { text-decoration: none; }
+  .notes-static-entry:is(:hover, :focus-visible) h3,
+  .notes-choice:is(:hover, :focus-visible) .notes-choice-title { text-decoration: underline; text-underline-offset: 4px; }
   .notes-feature-view {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -106,6 +108,7 @@ const firstNote = notes[0];
     background: var(--notes-panel);
   }
   .notes-preview {
+    display: block;
     position: relative;
     aspect-ratio: 3 / 2;
     overflow: hidden;
@@ -128,7 +131,7 @@ const firstNote = notes[0];
     text-align: left;
   }
   .notes-choice:hover { background: var(--notes-hover); }
-  .notes-choice[aria-pressed="true"] { background: var(--notes-selected); }
+  .notes-choice[data-preview-active="true"] { background: var(--notes-selected); }
   .notes-choice-title { font-size: clamp(20px, 5cqi, 22px); }
   .notes-choice-title, .notes-choice-summary { display: block; }
   .notes-choice:focus-visible { outline-offset: 3px; }
@@ -151,11 +154,12 @@ const firstNote = notes[0];
   document.querySelectorAll<HTMLElement>('[data-notes-feature]').forEach((feature) => {
     const staticView = feature.querySelector<HTMLElement>('[data-notes-static]');
     const interactiveView = feature.querySelector<HTMLElement>('[data-notes-interactive]');
-    const choices = [...feature.querySelectorAll<HTMLButtonElement>('[data-note-choice]')];
+    const choices = [...feature.querySelectorAll<HTMLAnchorElement>('[data-note-choice]')];
     const layers = [...feature.querySelectorAll<HTMLElement>('[data-note-layer]')];
     const staticLinks = [...feature.querySelectorAll<HTMLAnchorElement>('[data-note-static-link]')];
     const readLink = feature.querySelector<HTMLAnchorElement>('[data-note-read]');
-    if (!staticView || !interactiveView || !readLink || !choices.length || choices.length !== layers.length) return;
+    const previewLink = feature.querySelector<HTMLAnchorElement>('[data-note-preview]');
+    if (!staticView || !interactiveView || !readLink || !previewLink || !choices.length || choices.length !== layers.length) return;
 
     const desktop = window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)');
     const hasTouchPointer = window.matchMedia('(any-pointer: coarse)');
@@ -173,13 +177,15 @@ const firstNote = notes[0];
       cancelHover();
       if (!enabled || !choices[index]) return;
       selected = index;
-      choices.forEach((choice, position) => choice.setAttribute('aria-pressed', String(position === index)));
+      choices.forEach((choice, position) => choice.dataset.previewActive = String(position === index));
       layers.forEach((layer, position) => {
         layer.classList.toggle('is-selected', position === index);
         layer.setAttribute('aria-hidden', String(position !== index));
       });
-      readLink.href = choices[index].dataset.noteHref!;
-      readLink.setAttribute('aria-label', `Explore this direction: ${choices[index].dataset.noteTitle}`);
+      for (const link of [readLink, previewLink]) {
+        link.href = choices[index].href;
+        link.setAttribute('aria-label', `Explore this direction: ${choices[index].dataset.noteTitle}`);
+      }
     };
     const updateMode = () => {
       cancelHover();
@@ -189,7 +195,7 @@ const firstNote = notes[0];
       const active = document.activeElement;
       const focusedChoice = choices.findIndex((choice) => choice === active);
       const focusedStatic = staticLinks.findIndex((link) => link === active);
-      const focusedReadLink = active === readLink;
+      const focusedSharedLink = active === readLink || active === previewLink;
       enabled = nextEnabled;
       staticView.hidden = enabled;
       interactiveView.hidden = !enabled;
@@ -206,19 +212,20 @@ const firstNote = notes[0];
 
       // Keep focus on the same note when a device or viewport change hides its current control.
       if (enabled && focusedStatic >= 0) choices[focusedStatic]?.focus({ preventScroll: true });
-      if (!enabled && (focusedChoice >= 0 || focusedReadLink)) {
+      if (!enabled && (focusedChoice >= 0 || focusedSharedLink)) {
         staticLinks[focusedChoice >= 0 ? focusedChoice : selected]?.focus({ preventScroll: true });
       }
     };
 
     choices.forEach((choice, index) => {
-      choice.addEventListener('click', () => select(index));
+      // Navigation remains native, including Enter, middle-click and modifier-click.
+      choice.addEventListener('focus', () => select(index));
       choice.addEventListener('pointerenter', (event) => {
         cancelHover();
         if (enabled && event.pointerType !== 'touch') hoverTimer = window.setTimeout(() => select(index), 120);
       });
       choice.addEventListener('pointerleave', cancelHover);
-      // Native buttons handle Enter/Space. Merely focusing a button never changes the selection.
+      // Focusing previews the destination; it never navigates or moves focus.
       choice.addEventListener('keydown', cancelHover);
     });
     interactiveView.addEventListener('pointerleave', cancelHover);

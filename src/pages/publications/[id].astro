@@ -72,8 +72,10 @@ const showEvidence = d.thumbnail && !pub.body?.includes(d.thumbnail.src);
       <footer class="journal-end">
         <section class="journal-paper" aria-labelledby="related-note-title">
           <h2 id="related-note-title">Related post</h2>
-          <a href={`/notes/${relatedNote.id}/`} class="journal-paper-title">{relatedNote.data.title}</a>
-          <p class="journal-paper-summary">{relatedNote.data.tldr}</p>
+          <a href={`/notes/${relatedNote.id}/`} class="journal-paper-link" aria-labelledby="related-note-name" draggable="false">
+            <span class="journal-paper-title" id="related-note-name">{relatedNote.data.title}</span>
+            <p class="journal-paper-summary">{relatedNote.data.tldr}</p>
+          </a>
         </section>
       </footer>
     )}
