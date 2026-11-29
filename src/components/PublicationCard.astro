@@ -25,7 +25,7 @@ const hasThumbnail = compact && ['preprint-2026-reap', 'neurips-2026-offline-pri
 >
   {hasThumbnail && <a href={`/publications/${pub.id}/`} class="publication-preview" tabindex="-1" aria-hidden="true"><ResearchThumbnail id={pub.id} /></a>}
   <div class="publication-copy">
-    <PublicationMeta publication={d} showStatus={!compact} />
+    <PublicationMeta publication={d} />
     <Heading class:list={{ 'publication-title-small': compact && pub.id === 'neurips-2026-offline-priors' }}><a href={`/publications/${pub.id}/`}>{displayTitle}</a></Heading>
     <p class="publication-authors">
       {authors.map((author, index) => <span class={author.emphasized ? 'self-author' : ''}>{author.displayName}{index < authors.length - 1 ? ', ' : ''}</span>)}
@@ -46,6 +46,7 @@ const hasThumbnail = compact && ['preprint-2026-reap', 'neurips-2026-offline-pri
     <div class="publication-links">
       <PublicationPaperLink href={d.links.pdf} />
       {d.links.code && <a href={d.links.code}><PublicationResourceIcon name="code" />Code</a>}
+      <a href={`/publications/${pub.id}/`}><PublicationResourceIcon name="project" />Homepage</a>
       {!compact && d.links.bibtex && <a download href={d.links.bibtex}><PublicationResourceIcon name="bibtex" />BibTeX</a>}
       {d.links.project && <a href={d.links.project}><PublicationResourceIcon name="project" />Project</a>}
       {d.links.video && <a href={d.links.video}><PublicationResourceIcon name="video" />Video</a>}

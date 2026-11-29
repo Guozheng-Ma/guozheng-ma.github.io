@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import ContinuationArrow from './ContinuationArrow.astro';
 import PublicationResourceIcon from './PublicationResourceIcon.astro';
 import PublicationPaperLink from './PublicationPaperLink.astro';
-import { publicationAuthors, publicationAuthorshipLabels } from '../lib/publication-presentation';
+import { publicationAuthors } from '../lib/publication-presentation';
 import '../styles/publication-ring.css';
 const allPubs = await getCollection('publications');
 // Accepted or published work, first/co-first AND listed first.
@@ -18,7 +18,7 @@ const selected = allPubs.filter((p) =>
 });
 const cards = selected.map(({ id, data: d }) => ({
   id, title: d.title, href: `/publications/${id}/`, venue: d.venue, year: d.year,
-  role: publicationAuthorshipLabels[d.authorship], authors: publicationAuthors(d),
+  authors: publicationAuthors(d),
   note: d.venueFull.endsWith(' · Position track') ? 'Position paper' : '',
   honor: d.award ?? '', tldr: d.tldr, links: d.links, color: d.themeColor,
 }));
@@ -39,11 +39,10 @@ const cards = selected.map(({ id, data: d }) => ({
             </header>
             <h3 class="ring-paper-title"><a href={card.href} title={card.title} aria-label={card.title}>{card.title.replaceAll('Reinforcement Learning', 'RL')}</a></h3>
             <div class="ring-authors-block">
-              <p class="ring-role">{card.role}</p>
               <p class="ring-paper-authors">{card.authors.map((author, index) => <Fragment><span class:list={{ 'self-author': author.emphasized }}>{author.displayName}</span>{index < card.authors.length - 1 ? ', ' : ''}</Fragment>)}</p>
               {card.authors.some((author) => author.equalContribution) && <p class="ring-equal-note">* Equal contribution</p>}
             </div>
-            <div class="ring-paper-links"><PublicationPaperLink href={card.links.pdf} />{card.links.code && <a href={card.links.code}><PublicationResourceIcon name="code" />Code</a>}{card.links.project && <a href={card.links.project}><PublicationResourceIcon name="project" />Project</a>}{card.links.video && <a href={card.links.video}><PublicationResourceIcon name="video" />Video</a>}</div>
+            <div class="ring-paper-links"><PublicationPaperLink href={card.links.pdf} />{card.links.code && <a href={card.links.code}><PublicationResourceIcon name="code" />Code</a>}<a href={card.href}><PublicationResourceIcon name="project" />Homepage</a>{card.links.project && <a href={card.links.project}><PublicationResourceIcon name="project" />Project</a>}{card.links.video && <a href={card.links.video}><PublicationResourceIcon name="video" />Video</a>}</div>
             <div class="ring-card-body" tabindex="0" aria-label={`Summary: ${card.title}`}><p>{card.tldr}</p></div>
           </div>
         </article>
