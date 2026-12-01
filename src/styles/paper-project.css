@@ -9,7 +9,7 @@
 .paper-project .journal-summary { padding: 1.7rem 2rem; border-radius: 16px; }
 .paper-project .journal-summary h2 { font-size: .75rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .1em; }
 .paper-project .journal-summary > p { max-width: 850px; font-size: 18px; line-height: 1.68; }
-.paper-project .project-takeaways { margin: .8rem 0 0; padding-left: 1.1em; font: 400 18px/1.68 var(--font-serif); font-optical-sizing: auto; }
+.paper-project .project-takeaways { margin: .8rem 0 0; padding-left: 1.1em; list-style: disc; font: 400 18px/1.68 var(--font-serif); font-optical-sizing: auto; }
 .paper-project .project-takeaways li + li { margin-top: .85rem; }
 .paper-project .project-takeaways li::marker { color: var(--color-text-secondary); }
 .paper-project .project-takeaways strong { font-weight: 700; }
