@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import ArticleOutline from '../../components/ArticleOutline.astro';
 import CoverArt from '../../components/CoverArt.astro';
 import Aside from '../../components/mdx/Aside.astro';
 import MathBlock from '../../components/mdx/MathBlock.astro';
@@ -29,7 +30,7 @@ export async function getStaticPaths() {
 }
 
 const { note, moreNotes } = Astro.props;
-const { Content } = await render(note);
+const { Content, headings } = await render(note);
 const relatedPub = note.data.relatedPub ? await getEntry('publications', note.data.relatedPub) : null;
 const shareImage = resolveNoteArt(note.data.cover).src;
 const dateStr = note.data.date.toLocaleDateString('en-US', {
@@ -39,6 +40,13 @@ const dateStr = note.data.date.toLocaleDateString('en-US', {
   year: 'numeric',
 });
 const isDirection = note.data.tags.includes('research-direction');
+const articleSections = headings.filter(({ depth }) => depth === 2);
+const outlineSections = [
+  { slug: 'summary-title', text: 'Overview' },
+  ...(articleSections.length > 0 ? articleSections : [{ slug: 'note-discussion', text: 'Discussion' }]),
+  ...(relatedPub ? [{ slug: 'related-paper-title', text: 'Related paper' }] : []),
+  ...(moreNotes.length > 0 ? [{ slug: 'more-notes-title', text: isDirection ? 'Other research directions' : 'Continue reading', label: isDirection ? 'Other directions' : 'Continue reading' }] : []),
+];
 ---
 <Layout title={note.data.title} description={note.data.tldr} image={shareImage} type="article">
   <main id="main-content" class="journal-article">
@@ -48,6 +56,8 @@ const isDirection = note.data.tags.includes('research-direction');
         <h1 id="note-title" class="journal-title">{note.data.title}</h1>
         <p class="journal-byline"><a href="/about/">Guozheng Ma</a></p>
       </header>
+
+      <ArticleOutline sections={outlineSections} endId="article-reading-end" />
 
       <section class="journal-summary" aria-labelledby="summary-title">
         <h2 id="summary-title">TL;DR</h2>
@@ -66,39 +76,39 @@ const isDirection = note.data.tags.includes('research-direction');
           <figcaption>Concept illustration</figcaption>
         </figure>
       )}
-      <div class="journal-reading">
+      <div class="journal-reading" id="note-discussion">
         <div class="prose journal-prose">
           <Content components={{ Aside, MathBlock, PaperCard, Figure, Details }} />
         </div>
       </div>
+      <footer class="journal-end">
+        {relatedPub && (
+          <section class="journal-paper" aria-labelledby="related-paper-title">
+            <h2 id="related-paper-title">Related paper</h2>
+            <a href={`/publications/${relatedPub.id}/`} class="journal-paper-link" aria-labelledby="related-paper-name" draggable="false">
+              <p class="journal-paper-meta">{relatedPub.data.venue} · {relatedPub.data.year}</p>
+              <span class="journal-paper-title" id="related-paper-name">{relatedPub.data.title}</span>
+              <p class="journal-paper-summary">{relatedPub.data.tldr}</p>
+            </a>
+          </section>
+        )}
+        {moreNotes.length > 0 && (
+          <nav class="journal-more" aria-labelledby="more-notes-title">
+            <div class="journal-more-heading">
+              <h2 id="more-notes-title">{isDirection ? 'Other research directions' : 'Continue reading'}</h2>
+              <a href={isDirection ? '/#research' : '/notes/'}>{isDirection ? 'Research overview' : 'All posts'}</a>
+            </div>
+            <ul>
+              {moreNotes.map((other) => (
+                <li>
+                  <a href={`/notes/${other.id}/`}>{other.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </footer>
+      <div id="article-reading-end" aria-hidden="true"></div>
     </article>
-
-    <footer class="journal-end">
-      {relatedPub && (
-        <section class="journal-paper" aria-labelledby="related-paper-title">
-          <h2 id="related-paper-title">Related paper</h2>
-          <a href={`/publications/${relatedPub.id}/`} class="journal-paper-link" aria-labelledby="related-paper-name" draggable="false">
-            <p class="journal-paper-meta">{relatedPub.data.venue} · {relatedPub.data.year}</p>
-            <span class="journal-paper-title" id="related-paper-name">{relatedPub.data.title}</span>
-            <p class="journal-paper-summary">{relatedPub.data.tldr}</p>
-          </a>
-        </section>
-      )}
-      {moreNotes.length > 0 && (
-        <nav class="journal-more" aria-labelledby="more-notes-title">
-          <div class="journal-more-heading">
-            <h2 id="more-notes-title">{isDirection ? 'Other research directions' : 'Continue reading'}</h2>
-            <a href={isDirection ? '/#research' : '/notes/'}>{isDirection ? 'Research overview' : 'All posts'}</a>
-          </div>
-          <ul>
-            {moreNotes.map((other) => (
-              <li>
-                <a href={`/notes/${other.id}/`}>{other.data.title}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-    </footer>
   </main>
 </Layout>
