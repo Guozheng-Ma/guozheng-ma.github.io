@@ -1,0 +1,33 @@
+---
+import '../styles/article-outline.css';
+
+interface Props {
+  sections: { slug: string; text: string; label?: string }[];
+  citation?: { slug: string; text: string };
+  endId: string;
+}
+
+const { sections, citation, endId } = Astro.props;
+---
+{sections.length > 1 && (
+  <nav class="article-outline" aria-label="On this page" data-article-outline data-end-id={endId}>
+    <ol class="article-outline-sections">
+      {sections.map((section, index) => (
+        <li>
+          <a class="article-outline-link" href={`#${section.slug}`} title={section.text} aria-label={`${String(index + 1).padStart(2, '0')} ${section.label && section.label !== section.text ? `${section.label}: ` : ''}${section.text}`} data-outline-link>
+            <span class="article-outline-caption">
+              <span class="article-outline-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span class="article-outline-label" data-label={section.label ?? section.text}>{section.label ?? section.text}</span>
+            </span>
+            <span class="article-outline-track" aria-hidden="true"><span /></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    {citation && <a class="article-outline-cite" href={`#${citation.slug}`} aria-label={citation.text} data-outline-cite>Cite</a>}
+  </nav>
+)}
+
+<script>
+  import '../scripts/article-outline';
+</script>

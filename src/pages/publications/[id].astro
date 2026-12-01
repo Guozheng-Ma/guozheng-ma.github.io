@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import ArticleOutline from '../../components/ArticleOutline.astro';
 import PublicationMeta from '../../components/PublicationMeta.astro';
 import PublicationResourceIcon from '../../components/PublicationResourceIcon.astro';
 import PublicationPaperLink from '../../components/PublicationPaperLink.astro';
@@ -26,7 +27,8 @@ const { pub, relatedNote } = Astro.props;
 const { Content, headings } = await render(pub);
 const d = pub.data;
 const guide = publicationGuides[pub.id];
-const sections = headings.filter(({ depth }) => depth === 2);
+const sections = headings.filter(({ depth }) => depth === 2)
+  .map((section) => ({ ...section, label: guide?.outlineLabels[section.text] }));
 const citations = import.meta.glob('/public/bibtex/*.bib', { query: '?raw', import: 'default', eager: true });
 const citation = guide && d.links.bibtex ? citations[`/public${d.links.bibtex}`] as string | undefined : undefined;
 const authors = publicationAuthors(d);
@@ -75,13 +77,14 @@ const showEvidence = d.thumbnail && !pub.body?.includes(d.thumbnail.src);
         </figure>
       )}
 
+      {guide && sections.length > 0 && <ArticleOutline sections={sections} citation={citation ? { slug: 'citation', text: 'Cite' } : undefined} endId="article-reading-end" />}
       <div class:list={{ 'project-reading-layout': guide }}>
-        {guide && sections.length > 0 && <nav class="project-toc" aria-label="On this page"><p>On this page</p><ol>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}{citation && <li><a href="#citation">Citation</a></li>}</ol></nav>}
         <div class="journal-reading">
           <div class="prose journal-prose"><Content /></div>
           {citation && <section class="project-citation" aria-labelledby="citation"><div class="citation-heading"><h2 id="citation">Citation</h2><button type="button" data-copy-citation hidden>Copy BibTeX</button></div><pre><code data-citation>{citation.trim()}</code></pre><p class="citation-status" data-citation-status role="status" aria-live="polite"></p></section>}
         </div>
       </div>
+      <div id="article-reading-end" aria-hidden="true"></div>
     </article>
 
     {relatedNote && (
