@@ -4,13 +4,25 @@ import '../styles/article-outline.css';
 interface Props {
   sections: { slug: string; text: string; label?: string }[];
   citation?: { slug: string; text: string };
-  endId: string;
+  variant?: 'contents' | 'progress';
+  startId?: string;
+  endId?: string;
 }
 
-const { sections, citation, endId } = Astro.props;
+const { sections, citation, endId, startId, variant = 'progress' } = Astro.props;
 ---
-{sections.length > 1 && (
-  <nav class="article-outline" aria-label="On this page" data-article-outline data-end-id={endId}>
+{sections.length > 1 && (variant === 'contents' ? (
+  <nav class="article-contents" aria-label="In this post">
+    <h2>In this post</h2>
+    <ol>
+      {sections.map((section, index) => (
+        <li><a href={`#${section.slug}`}><span class="article-contents-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span>{section.text}</span></a></li>
+      ))}
+    </ol>
+  </nav>
+) : (
+  <nav class="article-outline" aria-label="Reading progress" data-article-outline data-start-id={startId} data-end-id={endId} inert aria-hidden="true">
+    <div class="article-outline-inner">
     <ol class="article-outline-sections">
       {sections.map((section, index) => (
         <li>
@@ -25,8 +37,9 @@ const { sections, citation, endId } = Astro.props;
       ))}
     </ol>
     {citation && <a class="article-outline-cite" href={`#${citation.slug}`} aria-label={citation.text} data-outline-cite>Cite</a>}
+    </div>
   </nav>
-)}
+))}
 
 <script>
   import '../scripts/article-outline';

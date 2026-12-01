@@ -40,13 +40,29 @@ const dateStr = note.data.date.toLocaleDateString('en-US', {
   year: 'numeric',
 });
 const isDirection = note.data.tags.includes('research-direction');
-const articleSections = headings.filter(({ depth }) => depth === 2);
-const outlineSections = [
-  { slug: 'summary-title', text: 'Overview' },
-  ...(articleSections.length > 0 ? articleSections : [{ slug: 'note-discussion', text: 'Discussion' }]),
-  ...(relatedPub ? [{ slug: 'related-paper-title', text: 'Related paper' }] : []),
-  ...(moreNotes.length > 0 ? [{ slug: 'more-notes-title', text: isDirection ? 'Other research directions' : 'Continue reading', label: isDirection ? 'Other directions' : 'Continue reading' }] : []),
-];
+// Keep full headings in the opening contents; use concise labels in the reading rail.
+const outlineLabels: Record<string, string> = {
+  'Acquiring robot skills': 'Robot skills',
+  'Code as policies': 'Code policies',
+  'Directing learning': 'Agent learning',
+  'Diversity and difficulty': 'Diversity',
+  'Two augmentation strategies': 'Strategies',
+  'A broader view': 'Broader view',
+  'When learning stalls': 'Learning stalls',
+  'Diagnosing bottlenecks': 'Bottlenecks',
+  'Plasticity and sparsity': 'Two studies',
+  'Learning from experience': 'Experience',
+  'Retaining improvements': 'Improvements',
+  'Priors and exploration': 'Priors',
+  'The capacity to learn': 'Plasticity',
+  'Locating the bottleneck': 'Bottlenecks',
+  'Adaptive Replay Ratio': 'Adaptive RR',
+  'When capacity falls short': 'Capacity',
+  'Fixed sparse connections': 'Connectivity',
+  'Making capacity useful': 'Useful capacity',
+};
+const outlineSections = headings.filter(({ depth }) => depth === 2)
+  .map((section) => ({ ...section, label: outlineLabels[section.text] }));
 ---
 <Layout title={note.data.title} description={note.data.tldr} image={shareImage} type="article">
   <main id="main-content" class="journal-article">
@@ -57,12 +73,15 @@ const outlineSections = [
         <p class="journal-byline"><a href="/about/">Guozheng Ma</a></p>
       </header>
 
-      <ArticleOutline sections={outlineSections} endId="article-reading-end" />
+      <ArticleOutline sections={outlineSections} startId="article-reading-start" endId="article-reading-end" />
 
-      <section class="journal-summary" aria-labelledby="summary-title">
-        <h2 id="summary-title">TL;DR</h2>
-        <p>{note.data.tldr}</p>
-      </section>
+      <div class="article-overview">
+        <section class="journal-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">TL;DR</h2>
+          <p>{note.data.tldr}</p>
+        </section>
+        <ArticleOutline variant="contents" sections={outlineSections} />
+      </div>
       {relatedPub?.data.thumbnail ? (
         <figure class="journal-evidence">
           <a href={relatedPub.data.thumbnail.src} target="_blank" rel="noopener" aria-label={`View full-size figure: ${relatedPub.data.thumbnail.alt}`}>
@@ -76,11 +95,13 @@ const outlineSections = [
           <figcaption>Concept illustration</figcaption>
         </figure>
       )}
+      <div id="article-reading-start" aria-hidden="true"></div>
       <div class="journal-reading" id="note-discussion">
         <div class="prose journal-prose">
           <Content components={{ Aside, MathBlock, PaperCard, Figure, Details }} />
         </div>
       </div>
+      <div id="article-reading-end" aria-hidden="true"></div>
       <footer class="journal-end">
         {relatedPub && (
           <section class="journal-paper" aria-labelledby="related-paper-title">
@@ -108,7 +129,6 @@ const outlineSections = [
           </nav>
         )}
       </footer>
-      <div id="article-reading-end" aria-hidden="true"></div>
     </article>
   </main>
 </Layout>
