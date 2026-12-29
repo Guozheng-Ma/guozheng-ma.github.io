@@ -1,5 +1,10 @@
 # 上传个人研究杂志新版
 
+## 2026-12-29 · REAP 获 ICLR 2027 录用
+
+- 使用现有 `main` 分支的 GitHub Pages 工作流。保留 `/publications/preprint-2026-reap/`，无需重定向。
+- 发布后核对首页精选、论文列表与详情页的 ICLR 2027 信息及 Paper 链接，并确认 `/bibtex/preprint-2026-reap.bib` 可下载。
+
 ## 2026-11-29 · Deep Reinforcement Learning
 
 - 本次提交包含方向标题／副标题修正及对应维护记录，继续使用既有 GitHub Pages 仓库与工作流。

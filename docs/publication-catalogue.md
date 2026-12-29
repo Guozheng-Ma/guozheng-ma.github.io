@@ -4,7 +4,9 @@
 
 上述 2026-11-06 核对快照为 15 篇已发表、3 篇已录用、4 篇预印本，5 篇第一作者、4 篇共同第一作者与 13 篇合作论文。旧记录的核对日期保留，不是 Google Scholar 实时同步；不抓取或展示易过期的引用次数。
 
-**2026-11-16 作者补充：**新增 REAP，当前共 **23 篇**，其中 15 篇已发表、3 篇已录用、5 篇预印本；6 篇第一作者、4 篇共同第一作者、13 篇合作论文。本次依据用户提供的 `11147_From_Discovery_to_Master.pdf`、作者名单截图与本人确认，没有重新核验外部书目记录。
+**2026-11-16** 作者提供稿件、作者名单截图并确认第一作者，新增 REAP，论文总数增至 **23 篇**。
+
+**2026-12-29** 作者确认 REAP 获 ICLR 2027 录用。现有 15 篇已发表、4 篇已录用、4 篇预印本。第一作者 6 篇，共同第一作者 4 篇，合作论文 13 篇。
 
 ## 资料优先级
 
@@ -15,7 +17,7 @@
 
 ## 需要保留的具体判断
 
-- **REAP / From Discovery to Mastery**：按用户要求展示为 **Preprint 2026**。作者截图顺序为 Guozheng Ma、Qi Zhao、Lu Li、Zilin Wang、Pierre-Luc Bacon、Dacheng Tao；本人确认第一作者，不添加共一标记。匿名投稿 PDF 仅作为研究内容与 Figure 1 的来源，不据此声明录用或正式发表。`links.pdf: ""` 保留不可点击的 Paper 占位；无已提供资源时不添加 Code、Project、BibTeX。首页置首，原三篇精选保留，共四篇。
+- **REAP / From Discovery to Mastery** 按 **ICLR 2027**、`accepted` 展示。已核对 [arXiv:2612.29924](https://arxiv.org/abs/2612.29924) 的题名和六位作者顺序。保留原详情页地址及第一作者标记。BibTeX 沿用 [arXiv 引用记录](https://arxiv.org/bibtex/2612.29924) 的预印本年份 2026，并附会议录用说明。
 
 - **Word-Level Perturbations**：正式 TMLR 发表年份为 **2025**，Scholar 沿用 2023 年预印日期；合并早期版本。Haoyu Wang、Guozheng Ma 的等贡献由作者 arXiv 原文核实。原 TREvaL 代码仓库返回 404，因此不展示失效代码入口。
 - **Normalization**：采用正式 **AAMAS 2024** 年份；Oral 来自本人 Scholar 与旧站动态。Lu Li、Jiafei Lyu 等贡献，本人第三作者不标共一。
@@ -52,4 +54,4 @@ SOFT 与 TREvaL 当前不标 Theme。ExToken、SCOUT 的后训练、探索与效
 
 旧 `topic` 链接继续兼容：offline-online → RL Post-Training，scaling-sparsity → Scalable RL，plasticity → Plasticity Loss，visual-rl / agents-robotics → Embodied AI，language-reasoning → LLMs，3d-vision → Computer Vision。这是到最相关新分类的迁移，结果数量可能随新语义变化；显式新参数优先，交互后使用新的 area/theme 参数。
 
-列表中的真实科学图、尺寸、出处和裁切依据见 [论文配图记录](publication-figures.md)。首页四篇精选独立维护：REAP 按用户要求置首，并按最新反馈沿用首页的细墨线、纸感与低饱和插画风格；原论文 Figure 1 继续用于列表和详情，原三篇及其插画保留；不会随新合作论文自动替换。
+列表中的真实科学图、尺寸、出处和裁切依据见 [论文配图记录](publication-figures.md)。首页 Selected Publications 自动纳入已录用或已发表、本人署名第一的第一作者和共同第一作者论文。REAP 录用后共有七篇精选，默认仍展示 ICML 2026 Spotlight。

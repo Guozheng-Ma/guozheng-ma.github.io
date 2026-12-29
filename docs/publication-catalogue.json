@@ -1012,9 +1012,9 @@
     {
       "id": "preprint-2026-reap",
       "title": "From Discovery to Mastery: Reallocating the Replay Budget in Massively Parallel Reinforcement Learning",
-      "year": 2026,
-      "venue": "Preprint",
-      "status": "preprint",
+      "year": 2027,
+      "venue": "International Conference on Learning Representations",
+      "status": "accepted",
       "authorship": "first",
       "equalContributionIndices": [],
       "authors": [
@@ -1025,22 +1025,23 @@
         "Pierre-Luc Bacon",
         "Dacheng Tao"
       ],
-      "sourceRecord": "11147_From_Discovery_to_Master.pdf (author-provided manuscript)",
+      "sourceRecord": "https://arxiv.org/abs/2612.29924",
       "authorshipSource": "Author-provided author-list screenshot and first-author confirmation, 2026-11-16",
       "authorshipEvidence": "The author-provided screenshot lists Guozheng Ma, Qi Zhao, Lu Li, Zilin Wang, Pierre-Luc Bacon, and Dacheng Tao in that order. Guozheng Ma explicitly confirmed first authorship; no equal-contribution label was supplied.",
       "aliases": [],
       "notes": [
-        "Added at the author’s request on 2026-11-16, separately from the 2026-11-06 Google Scholar inventory; not externally verified.",
-        "Display as Preprint 2026. Do not infer acceptance or a published venue from the anonymous submission manuscript.",
-        "Paper URL is intentionally empty. Do not add code, project, or BibTeX resources until actual resources are supplied.",
-        "The author requested first position in homepage Selected Research; all three previous selections remain, for four featured papers."
+        "Added on 2026-11-16 after the original Google Scholar inventory. Keep the original URL for existing links.",
+        "The author confirmed acceptance at ICLR 2027. The arXiv record and its BibTeX use the 2026 preprint year."
       ],
       "sources": [
         "11147_From_Discovery_to_Master.pdf (author-provided manuscript)",
-        "Author-provided author-list screenshot and explicit instructions, 2026-11-16"
+        "Author-provided author-list screenshot and explicit instructions, 2026-11-16",
+        "Author confirmation of ICLR 2027 acceptance, 2026-12-29",
+        "https://arxiv.org/abs/2612.29924",
+        "https://arxiv.org/bibtex/2612.29924"
       ],
-      "verifiedOn": "2026-11-16",
-      "verificationBasis": "Author-provided materials and explicit confirmation; no external record checked.",
+      "verifiedOn": "2026-12-29",
+      "verificationBasis": "Author confirmation of acceptance, with title, author order and conference checked against arXiv.",
       "areas": [
         "core-ml",
         "embodied-ai"
@@ -1068,5 +1069,5 @@
     }
   ],
   "classificationUpdatedOn": "2026-11-16",
-  "updatedOn": "2026-11-16"
+  "updatedOn": "2026-12-29"
 }

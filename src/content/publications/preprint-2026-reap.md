@@ -9,18 +9,19 @@ authors:
   - "Dacheng Tao"
 authorBoldIndices: [0]
 equalContributionIndices: []
-status: "preprint"
+status: "accepted"
 authorship: "first"
-venue: "Preprint"
-venueFull: "Preprint"
-year: 2026
+venue: "ICLR"
+venueFull: "International Conference on Learning Representations"
+year: 2027
 tldr: "Discovering successful behavior does not guarantee that a policy learns to reproduce it. REAP reallocates an existing replay budget toward high-return experience, improving learning across 48 control tasks without increasing interaction or update budgets."
 figure: "/research/preprint-2026-reap.webp"
 areas: ["core-ml", "embodied-ai"]
 themes: ["scalable-rl", "efficiency"]
 themeColor: "blue"
 links:
-  pdf: ""
+  pdf: "https://arxiv.org/abs/2612.29924"
+  bibtex: "/bibtex/preprint-2026-reap.bib"
 featured: true
 featuredOrder: 0
 thumbnail:

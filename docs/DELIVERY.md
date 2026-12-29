@@ -1,5 +1,10 @@
 # 改版交付记录
 
+## 2026-12-29 · REAP 获 ICLR 2027 录用
+
+- 根据作者确认，将 REAP 更新为 ICLR 2027 已录用。Paper 指向 [arXiv:2612.29924](https://arxiv.org/abs/2612.29924)，并提供注明录用信息的预印本 BibTeX。原详情页地址、作者顺序、配图与正文不变。
+- Node.js 22 本地构建生成 34 页。Chrome 在 1366px 和 320px 浅色、375px 深色下通过首页卡片键盘循环、论文筛选、详情跳转、图片与资源链接检查。共 23 篇论文，首页精选增至 7 篇。
+
 ## 2026-11-29 · Deep Reinforcement Learning
 
 - 标题由 **Online Learning from Experience** 改为 **Deep Reinforcement Learning**；副标题改为 **How agents learn from experience, and how to make that learning scale.**
