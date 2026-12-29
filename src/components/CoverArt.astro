@@ -1,7 +1,7 @@
 ---
 import ThemeImage from './ThemeImage.astro';
-import { resolveNoteArt, type DirectionArtId } from '../lib/note-art';
-interface Props { motif?: string; color?: string; art?: DirectionArtId; aspectRatio?: string; }
+import { resolveNoteArt, type NoteArtId } from '../lib/note-art';
+interface Props { motif?: string; color?: string; art?: NoteArtId; aspectRatio?: string; }
 const { color = 'purple', art, aspectRatio = '3 / 2' } = Astro.props;
 const selected = resolveNoteArt({ color, art });
 ---

@@ -1,5 +1,10 @@
 # 上传个人研究杂志新版
 
+## 2026-12-29 · Blog 手绘封面
+
+- 三篇文章通过 MDX 的 `cover.art` 指定封面，列表与分享图共用 `src/lib/note-art.ts` 的配置。Blog 列表加载一次 `NotebookPalette.astro`，暗色模式复用同一张图。
+- 随网站发布三张 `public/art/blog-*-v1.webp`。原画和提示词保存在本地 `docs/illustrations/blog-notebook/`，对比预览工具仅用于本地审阅。
+
 ## 2026-12-29 · 研究方向详情页同步首页配图
 
 - 研究方向的配图由 `src/lib/note-art.ts` 统一维护。首页和方向详情页各引入一次 `NotebookPalette.astro`，共用暗色配色。沿用已发布的三张 WebP 和现有 GitHub Pages 工作流。

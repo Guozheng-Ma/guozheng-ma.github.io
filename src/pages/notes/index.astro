@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import CoverArt from '../../components/CoverArt.astro';
+import NotebookPalette from '../../components/NotebookPalette.astro';
 
 const notes = (await getCollection('notes', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title));
@@ -14,6 +15,7 @@ const dateLabel = (date: Date) => date.toLocaleDateString('en-US', {
 ---
 <Layout title="Blog — Guozheng Ma" description="Research notes and perspectives on how agents learn, adapt, and scale.">
   <main id="main-content" class="blog-index">
+    <NotebookPalette />
     <header class="blog-intro">
       <p class="blog-eyebrow">Research notes</p>
       <h1>Blog</h1>
