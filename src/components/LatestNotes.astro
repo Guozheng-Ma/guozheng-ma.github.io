@@ -14,14 +14,27 @@ const firstNote = notes[0];
 ---
 
 {firstNote && <section id="research" class="home-section site-width notes-feature" aria-labelledby="notes-title" data-notes-feature>
+  <!-- Map the drawings' paper, ink and terracotta to #1c1c1b, #e8e3d9 and
+       #f09a64 in sRGB. A single source keeps the lettering registered across themes. -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="notebook-night" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+           0.4398 -0.6201 -0.7453 0 0.9847
+          -0.1890 -0.6105 -0.1117 0 0.9933
+          -0.5423 -0.5863  0.2536 0 0.9669
+           0       0       0      1 0" />
+      </filter>
+    </defs>
+  </svg>
   <div class="section-top">
     <h2 id="notes-title" class="section-heading">Research</h2>
   </div>
 
   <div class="notes-static" data-notes-static>
     {notes.map((note, index) => <article>
-      <a class="notes-static-entry" href={`/notes/${note.id}/`} aria-labelledby={`note-static-title-${index}`} draggable="false" data-note-static-link>
-        <div class="notes-static-art" aria-hidden="true"><CoverArt color={note.data.cover.color} art={note.data.cover.art} /></div>
+      <a class="notes-static-entry" href={`/notes/${note.id}/`} aria-labelledby={`note-static-title-${index}`} aria-describedby={`note-static-art-${index}`} draggable="false" data-note-static-link>
+        <div class="notes-static-art" id={`note-static-art-${index}`}><CoverArt homepage color={note.data.cover.color} art={note.data.cover.art} /></div>
         <div class="notes-static-copy">
           <h3 id={`note-static-title-${index}`}>{note.data.title}</h3>
           <p>{note.data.tldr}</p>
@@ -32,8 +45,8 @@ const firstNote = notes[0];
 
   <div class="notes-feature-view" data-notes-interactive hidden>
     <a class="notes-preview" id="notes-preview" href={`/notes/${firstNote.id}/`} aria-label={`Explore this direction: ${firstNote.data.title}`} data-note-preview>
-      {notes.map((note, index) => <div class:list={['notes-preview-layer', { 'is-selected': index === 0 }]} data-note-layer aria-hidden={index === 0 ? 'false' : 'true'}>
-        <CoverArt color={note.data.cover.color} art={note.data.cover.art} />
+      {notes.map((note, index) => <div id={`note-diagram-${index}`} class:list={['notes-preview-layer', { 'is-selected': index === 0 }]} data-note-layer aria-hidden={index === 0 ? 'false' : 'true'}>
+        <CoverArt homepage color={note.data.cover.color} art={note.data.cover.art} />
       </div>)}
     </a>
     <div class="notes-feature-copy">
@@ -45,7 +58,7 @@ const firstNote = notes[0];
           data-preview-active={index === 0 ? 'true' : 'false'}
           aria-controls="notes-preview"
           aria-labelledby={`note-choice-title-${index}`}
-          aria-describedby={`note-choice-summary-${index}`}
+          aria-describedby={`note-choice-summary-${index} note-diagram-${index}`}
           data-note-choice
           data-note-title={note.data.title}
         >
@@ -70,10 +83,14 @@ const firstNote = notes[0];
     --notes-inner-radius: var(--radius-lg, 16px);
   }
   .notes-feature [hidden] { display: none !important; }
+  :global(.dark) .notes-feature :global(.notebook-art img) { filter: url(#notebook-night); }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .notes-feature :global(.notebook-art img) { filter: url(#notebook-night); }
+  }
   .notes-static { display: grid; gap: 20px; }
   .notes-static-entry {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
     align-items: center;
     padding: 24px;
@@ -167,12 +184,11 @@ const firstNote = notes[0];
   .notes-read-link {
     margin: 10px 0 0 20px;
   }
-  @media (max-width: 600px) {
-    .notes-static-entry { grid-template-columns: clamp(72px, 17vw, 88px) minmax(0, 1fr); gap: 14px 16px; padding: 18px; }
-    .notes-static-art { grid-column: 1; grid-row: 1; }
-    .notes-static-copy { display: contents; }
-    .notes-static-copy h3 { grid-column: 2; grid-row: 1; font-size: 21px; }
-    .notes-static-copy p { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 16px; }
+  @media (max-width: 800px) {
+    .notes-static-entry { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+    .notes-static-copy { padding: 0 4px 4px; }
+    .notes-static-copy h3 { font-size: 21px; }
+    .notes-static-copy p { margin-top: 6px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .notes-static-entry, .notes-choice, .notes-preview, .notes-preview::after, .notes-preview-layer { transition: none; }
@@ -230,7 +246,7 @@ const firstNote = notes[0];
       interactiveView.hidden = !enabled;
 
       if (enabled && !imagesPreloaded) {
-        // Request all equal-size layers in both themes as soon as the desktop preview is enabled.
+        // Decode all three diagrams before a pointer or keyboard switch.
         interactiveView.querySelectorAll<HTMLImageElement>('img').forEach((image) => {
           image.loading = 'eager';
           image.fetchPriority = 'low';

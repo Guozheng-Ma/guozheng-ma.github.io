@@ -1,10 +1,10 @@
 ---
 import ThemeImage from './ThemeImage.astro';
 import { resolveNoteArt, type DirectionArtId } from '../lib/note-art';
-interface Props { motif?: string; color?: string; art?: DirectionArtId; aspectRatio?: string; }
-const { color = 'purple', art, aspectRatio = '3 / 2' } = Astro.props;
-const selected = resolveNoteArt({ color, art });
+interface Props { motif?: string; color?: string; art?: DirectionArtId; aspectRatio?: string; homepage?: boolean; }
+const { color = 'purple', art, aspectRatio = '3 / 2', homepage = false } = Astro.props;
+const selected = resolveNoteArt({ color, art, homepage });
 ---
-<div class="cover-art" style={`aspect-ratio: ${aspectRatio}`}>
+<div class:list={['cover-art', { 'notebook-art': homepage && art }]} style={`aspect-ratio: ${aspectRatio}`}>
   <ThemeImage src={selected.src} alt={selected.alt} width="1200" height="800" />
 </div>

@@ -6,6 +6,22 @@ interface NoteArt {
   alt: string;
 }
 
+// The homepage diagrams explain the mechanism. Keep the articles' original covers.
+const homeDirectionArt: Record<DirectionArtId, NoteArt> = {
+  'agentic-robot-learning': {
+    src: '/art/notebook-robot-trials-v1.webp',
+    alt: 'A coding agent can use demonstrations and simulation to write a policy. The robot runs it and returns execution traces for the next revision.',
+  },
+  'online-experience': {
+    src: '/art/notebook-deep-rl-v1.webp',
+    alt: 'A policy acts in an environment. The learner uses observations of states, actions, rewards and next states to update the policy.',
+  },
+  'learning-dynamics': {
+    src: '/art/notebook-dynamics-v1.webp',
+    alt: 'Dense and sparse networks illustrate capacity. Opposing gradients illustrate interference. A plateau and narrow valley illustrate optimization bottlenecks.',
+  },
+};
+
 const directionArt: Record<DirectionArtId, NoteArt> = {
   'agentic-robot-learning': {
     src: '/art/agentic-robot-learning-v4.webp',
@@ -28,6 +44,7 @@ const colorArt: Record<string, NoteArt> = {
   blue: { src: '/art/agentic-policy.webp', alt: 'Blue ink illustration of exploratory paths refining into connected, reusable structures' },
 };
 
-export function resolveNoteArt(cover: { color?: string; art?: DirectionArtId }): NoteArt {
-  return cover.art ? directionArt[cover.art] : colorArt[cover.color ?? 'purple'] ?? colorArt.purple;
+export function resolveNoteArt(cover: { color?: string; art?: DirectionArtId; homepage?: boolean }): NoteArt {
+  if (cover.art) return (cover.homepage ? homeDirectionArt : directionArt)[cover.art];
+  return colorArt[cover.color ?? 'purple'] ?? colorArt.purple;
 }

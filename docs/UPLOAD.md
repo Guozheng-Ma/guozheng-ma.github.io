@@ -1,5 +1,10 @@
 # 上传个人研究杂志新版
 
+## 2026-12-29 · 首页研究方向插图
+
+- 网站使用 `public/art/notebook-*-v1.webp` 的三张配图。首页专用映射在 `src/lib/note-art.ts`，由 `CoverArt.astro` 和 `LatestNotes.astro` 使用。暗色调色仅作用于首页手绘图。
+- 保留旧图和文章页资源。PNG 原稿与提示词归档于本地 `docs/illustrations/homepage-notebook/`，初稿和其他候选图不放入 `public/`。
+
 ## 2026-12-29 · REAP 获 ICLR 2027 录用
 
 - 使用现有 `main` 分支的 GitHub Pages 工作流。保留 `/publications/preprint-2026-reap/`，无需重定向。
