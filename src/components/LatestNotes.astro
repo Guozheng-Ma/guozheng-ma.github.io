@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import CoverArt from './CoverArt.astro';
+import NotebookPalette from './NotebookPalette.astro';
 import ContinuationArrow from './ContinuationArrow.astro';
 
 const allNotes = (await getCollection('notes', ({ data }) => !data.draft))
@@ -14,19 +15,7 @@ const firstNote = notes[0];
 ---
 
 {firstNote && <section id="research" class="home-section site-width notes-feature" aria-labelledby="notes-title" data-notes-feature>
-  <!-- Map the drawings' paper, ink and terracotta to #1c1c1b, #e8e3d9 and
-       #f09a64 in sRGB. A single source keeps the lettering registered across themes. -->
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-    <defs>
-      <filter id="notebook-night" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="
-           0.4398 -0.6201 -0.7453 0 0.9847
-          -0.1890 -0.6105 -0.1117 0 0.9933
-          -0.5423 -0.5863  0.2536 0 0.9669
-           0       0       0      1 0" />
-      </filter>
-    </defs>
-  </svg>
+  <NotebookPalette />
   <div class="section-top">
     <h2 id="notes-title" class="section-heading">Research</h2>
   </div>
@@ -34,7 +23,7 @@ const firstNote = notes[0];
   <div class="notes-static" data-notes-static>
     {notes.map((note, index) => <article>
       <a class="notes-static-entry" href={`/notes/${note.id}/`} aria-labelledby={`note-static-title-${index}`} aria-describedby={`note-static-art-${index}`} draggable="false" data-note-static-link>
-        <div class="notes-static-art" id={`note-static-art-${index}`}><CoverArt homepage color={note.data.cover.color} art={note.data.cover.art} /></div>
+        <div class="notes-static-art" id={`note-static-art-${index}`}><CoverArt color={note.data.cover.color} art={note.data.cover.art} /></div>
         <div class="notes-static-copy">
           <h3 id={`note-static-title-${index}`}>{note.data.title}</h3>
           <p>{note.data.tldr}</p>
@@ -46,7 +35,7 @@ const firstNote = notes[0];
   <div class="notes-feature-view" data-notes-interactive hidden>
     <a class="notes-preview" id="notes-preview" href={`/notes/${firstNote.id}/`} aria-label={`Explore this direction: ${firstNote.data.title}`} data-note-preview>
       {notes.map((note, index) => <div id={`note-diagram-${index}`} class:list={['notes-preview-layer', { 'is-selected': index === 0 }]} data-note-layer aria-hidden={index === 0 ? 'false' : 'true'}>
-        <CoverArt homepage color={note.data.cover.color} art={note.data.cover.art} />
+        <CoverArt color={note.data.cover.color} art={note.data.cover.art} />
       </div>)}
     </a>
     <div class="notes-feature-copy">
@@ -83,10 +72,6 @@ const firstNote = notes[0];
     --notes-inner-radius: var(--radius-lg, 16px);
   }
   .notes-feature [hidden] { display: none !important; }
-  :global(.dark) .notes-feature :global(.notebook-art img) { filter: url(#notebook-night); }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .notes-feature :global(.notebook-art img) { filter: url(#notebook-night); }
-  }
   .notes-static { display: grid; gap: 20px; }
   .notes-static-entry {
     display: grid;

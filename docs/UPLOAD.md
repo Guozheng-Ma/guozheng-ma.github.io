@@ -1,5 +1,9 @@
 # 上传个人研究杂志新版
 
+## 2026-12-29 · 研究方向详情页同步首页配图
+
+- 研究方向的配图由 `src/lib/note-art.ts` 统一维护。首页和方向详情页各引入一次 `NotebookPalette.astro`，共用暗色配色。沿用已发布的三张 WebP 和现有 GitHub Pages 工作流。
+
 ## 2026-12-29 · 首页研究方向插图
 
 - 网站使用 `public/art/notebook-*-v1.webp` 的三张配图。首页专用映射在 `src/lib/note-art.ts`，由 `CoverArt.astro` 和 `LatestNotes.astro` 使用。暗色调色仅作用于首页手绘图。
